@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSleuth — Real Black Friday &amp; Cyber Monday Deals 2026</title>
+<meta name="description" content="28 Black Friday and Cyber Monday deals, each price checked on Nov 27, 2026 at its store, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Black Friday 2026 &middot; Cyber Monday Nov 30</p>
+    <h1>DealSleuth</h1>
+    <p class="tagline">Every price checked by hand on <strong>Nov 27, 2026</strong> — and every deal
+    given an honest verdict: a true low, a strong cut, a routine sale, or a discount
+    built on an inflated list price.</p>
+    <dl class="stats" id="stats" aria-label="Deal summary"></dl>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="topstrip" aria-labelledby="top-heading">
+    <h2 id="top-heading">Biggest dollar savings right now</h2>
+    <ol class="top-list" id="top-list"></ol>
+  </section>
+
+  <section class="controls" aria-label="Search and filter deals">
+    <div class="row">
+      <label class="search-box">
+        <span class="visually-hidden">Search deals</span>
+        <input id="q" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
+      </label>
+      <label class="field">Store
+        <select id="store">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label class="field">Min. discount
+        <select id="mindisc">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="pct">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="price">Lowest sale price</option>
+          <option value="newlow">New lows first</option>
+        </select>
+      </label>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div class="row chips" id="cats" role="group" aria-label="Filter by category"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </section>
+
+  <section aria-label="Deals">
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No deals match that search. Try clearing a filter.</p>
+  </section>
+
+  <section class="method" aria-labelledby="method-heading">
+    <h2 id="method-heading">How a deal earns its verdict</h2>
+    <ul class="verdict-key">
+      <li><span class="pill new-low">NEW LOW</span> Lowest price ever tracked for this product, or the first cut this low.</li>
+      <li><span class="pill strong">STRONG DEAL</span> A deep cut — usually 25% or more — off a stable usual price.</li>
+      <li><span class="pill routine">ROUTINE SALE</span> A real discount, but small or one that comes around often.</li>
+      <li><span class="pill anchor">WEAK ANCHOR</span> The “was” price was raised before the sale, so the % off overstates the saving.</li>
+    </ul>
+    <p>Each card names the store, the sale price, the usual price, the discount, the
+    source that showed the price, and the day it was checked. Prices move during
+    Black Friday week — always confirm the price at the store before you buy.
+    DealSleuth is an independent finder and is not affiliated with any store named here.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>DealSleuth · 28 deals checked Nov 27, 2026 · Black Friday Nov 27 – Cyber Monday Nov 30, 2026</p>
+</footer>
+</body>
+</html>
