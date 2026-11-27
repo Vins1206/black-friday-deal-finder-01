@@ -38,6 +38,18 @@ function esc(text) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function alsoLine(deal) {
+  // Same product at another store? Show the cheapest other price so a shopper
+  // can compare without searching again (criterion 3: compare across stores).
+  const others = DEALS.filter((d) => d.name === deal.name && d.store !== deal.store);
+  if (others.length === 0) return "";
+  const best = others.reduce((a, b) => (b.sale < a.sale ? b : a));
+  return (
+    '<p class="also">Also at <a href="' + esc(best.url) + '" target="_blank" rel="noopener">' +
+    esc(best.store) + " " + money(best.sale) + "</a></p>"
+  );
+}
+
 function cardHtml(deal) {
   const pct = discountPct(deal);
   const save = saving(deal);
@@ -53,6 +65,7 @@ function cardHtml(deal) {
     '<span class="pill ' + deal.verdict + '">' + VERDICT_LABEL[deal.verdict] + "</span>" +
     '<p class="note">' + esc(deal.note) + "</p>" +
     '<p class="checked">Checked <b>' + esc(CHECKED_LABEL) + "</b> · Source: " + esc(deal.source) + ends + "</p>" +
+    alsoLine(deal) +
     '<a class="shop" href="' + esc(deal.url) + '" target="_blank" rel="noopener">View at ' + esc(deal.store) + " →" +
     "<small>Price confirmed at the store — check before you buy</small></a>" +
     "</li>"
@@ -71,7 +84,16 @@ function renderStats() {
 }
 
 function renderTop() {
-  const top = sortDeals(DEALS, "saving").slice(0, 3);
+  // Best savings, one row per product (the same product at two stores keeps
+  // only its cheaper listing here; the other shows as an "Also at" line).
+  const seen = new Set();
+  const top = [];
+  for (const deal of sortDeals(DEALS, "saving")) {
+    if (seen.has(deal.name)) continue;
+    seen.add(deal.name);
+    top.push(deal);
+    if (top.length === 3) break;
+  }
   document.getElementById("top-list").innerHTML = top
     .map(
       (deal, i) =>
