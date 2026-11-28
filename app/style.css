@@ -118,6 +118,7 @@ body {
   border: 1.5px solid #c9bda6; border-radius: 999px; background: #fff; color: var(--ink);
 }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip.quick { border-style: dashed; }
 
 .count { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 .count strong { color: var(--ink); }
@@ -207,4 +208,15 @@ body {
   .grid { grid-template-columns: 1fr; }
   .controls { position: static; }
   .sale { font-size: 27px; }
+  /* Phone: keep the first screen for deals — compact masthead, only the #1
+     saving in the strip, and the three selects share one row. */
+  .masthead { padding: 12px 0 10px; }
+  .masthead h1 { font-size: 30px; }
+  .tagline { font-size: 14px; }
+  .stats { gap: 6px 18px; margin-top: 8px; }
+  .stats dd { font-size: 16px; }
+  .topstrip h2 { font-size: 16px; }
+  .top-list li:nth-child(n+2) { display: none; }
+  .controls select { flex: 1 1 28%; }
+  .chip { padding: 5px 10px; }
 }

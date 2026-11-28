@@ -5,7 +5,7 @@
 [![Reward](https://make.fun/badge/black-friday-deal-finder-01/Vins1206/black-friday-deal-finder-01/reward.svg)](https://make.fun/c/black-friday-deal-finder-01)
 
 **DealSleuth** is a deal finder for Black Friday 2026 (Nov 27) and Cyber Monday
-(Nov 30): 70 real deals, each price checked on **Nov 28, 2026** at its store or
+(Nov 30): 94 real deals, each price checked on **Nov 28, 2026** at its store or
 in a deals source that names the store. Every deal shows the product, the store,
 a link to the store, the sale price, the usual price, the discount, the saving,
 the source, and the check date — plus an honest verdict on whether it is really
@@ -53,7 +53,7 @@ week, so the site tells shoppers to confirm the price at the store.
 - `vendor/makefun-frontend.ts` — the kit's copy, unchanged.
 - `app/index.html` — the page structure.
 - `app/style.css` — the whole look (system fonts, no outside assets).
-- `app/deals.js` — the 70 checked deals with store links and verdicts.
+- `app/deals.js` — the 94 checked deals with store links and verdicts.
 - `app/filters.js` — filtering, sorting, and hash state.
 - `app/main.js` — rendering and wiring.
 - `screenshots/` — real renders of the site in a browser (desktop + phone).

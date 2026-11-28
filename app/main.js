@@ -130,6 +130,18 @@ function buildControls(state) {
     btn.addEventListener("click", () => setState({ ...readState(), category: cat }));
     catsEl.appendChild(btn);
   }
+  // Quick filter shoppers ask for first: everything under $50.
+  const under = document.createElement("button");
+  under.type = "button";
+  under.className = "chip quick";
+  under.textContent = "Under $50";
+  under.dataset.max = "50";
+  under.setAttribute("aria-pressed", state.maxprice === 50 ? "true" : "false");
+  under.addEventListener("click", () => {
+    const now = readState();
+    setState({ ...now, maxprice: now.maxprice === 50 ? 0 : 50 });
+  });
+  catsEl.appendChild(under);
 }
 
 function readState() {
@@ -138,6 +150,7 @@ function readState() {
     category: document.querySelector('.chip[aria-pressed="true"][data-cat]')?.dataset.cat || "",
     store: storeEl.value,
     mindisc: Number(mindiscEl.value) || 0,
+    maxprice: Number(document.querySelector('.chip[aria-pressed="true"][data-max]')?.dataset.max) || 0,
     sort: sortEl.value,
   };
 }
@@ -148,11 +161,15 @@ function render(state) {
   emptyEl.hidden = shown.length > 0;
   countEl.innerHTML =
     "Showing <strong>" + shown.length + " of " + DEALS.length + " deals</strong>" +
-    (state.q || state.category || state.store || state.mindisc
+    (state.q || state.category || state.store || state.mindisc || state.maxprice
       ? " — filtered"
       : " — sorted by " + sortEl.options[sortEl.selectedIndex].text.toLowerCase());
   for (const btn of catsEl.querySelectorAll(".chip")) {
-    btn.setAttribute("aria-pressed", (btn.dataset.cat || "") === state.category ? "true" : "false");
+    if (btn.dataset.max) {
+      btn.setAttribute("aria-pressed", Number(btn.dataset.max) === state.maxprice ? "true" : "false");
+    } else {
+      btn.setAttribute("aria-pressed", (btn.dataset.cat || "") === state.category ? "true" : "false");
+    }
   }
 }
 
@@ -175,7 +192,7 @@ storeEl.addEventListener("change", () => setState(readState(), true));
 mindiscEl.addEventListener("change", () => setState(readState(), true));
 sortEl.addEventListener("change", () => setState(readState(), true));
 document.getElementById("clear").addEventListener("click", () =>
-  setState({ q: "", category: "", store: "", mindisc: 0, sort: "pct" }, true)
+  setState({ q: "", category: "", store: "", mindisc: 0, maxprice: 0, sort: "pct" }, true)
 );
 window.addEventListener("hashchange", () => setState(stateFromHash(location.hash), false));
 

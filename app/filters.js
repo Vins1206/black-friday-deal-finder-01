@@ -33,13 +33,14 @@ export function storesOf(deals) {
   return seen;
 }
 
-// state: { q, category, store, mindisc, sort }
+// state: { q, category, store, mindisc, maxprice, sort }
 export function applyFilters(deals, state) {
   const q = state.q.trim().toLowerCase();
   return deals.filter((deal) => {
     if (state.category && deal.category !== state.category) return false;
     if (state.store && deal.store !== state.store) return false;
     if (discountPct(deal) < state.mindisc) return false;
+    if (state.maxprice && deal.sale > state.maxprice) return false;
     if (q) {
       const hay = (deal.name + " " + deal.store + " " + deal.category + " " + deal.brand).toLowerCase();
       if (!hay.includes(q)) return false;
@@ -64,7 +65,7 @@ export function sortDeals(deals, sort) {
 
 // Shareable state: #q=airpods&cat=Audio&store=Amazon&min=40&sort=saving
 export function stateFromHash(hash) {
-  const state = { q: "", category: "", store: "", mindisc: 0, sort: "pct" };
+  const state = { q: "", category: "", store: "", mindisc: 0, maxprice: 0, sort: "pct" };
   const raw = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!raw) return state;
   for (const part of raw.split("&")) {
@@ -76,6 +77,7 @@ export function stateFromHash(hash) {
     if (key === "cat") state.category = value;
     if (key === "store") state.store = value;
     if (key === "min") state.mindisc = Number(value) || 0;
+    if (key === "max") state.maxprice = Number(value) || 0;
     if (key === "sort") state.sort = value;
   }
   return state;
@@ -87,6 +89,7 @@ export function stateToHash(state) {
   if (state.category) parts.push("cat=" + encodeURIComponent(state.category));
   if (state.store) parts.push("store=" + encodeURIComponent(state.store));
   if (state.mindisc) parts.push("min=" + state.mindisc);
+  if (state.maxprice) parts.push("max=" + state.maxprice);
   if (state.sort && state.sort !== "pct") parts.push("sort=" + encodeURIComponent(state.sort));
   return parts.length ? "#" + parts.join("&") : "";
 }
