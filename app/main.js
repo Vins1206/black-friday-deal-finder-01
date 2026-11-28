@@ -55,7 +55,7 @@ function cardHtml(deal) {
   const save = saving(deal);
   const ends = deal.ends ? " · Ends " + esc(deal.ends) : "";
   return (
-    '<li class="card">' +
+    '<li class="card v-' + deal.verdict + '">' +
     '<div class="meta"><span class="store">' + esc(deal.store) + "</span><span>" + esc(deal.category) + "</span></div>" +
     "<h3>" + esc(deal.name) + "</h3>" +
     '<div class="prices"><span class="sale">' + money(deal.sale) + '</span>' +
@@ -76,10 +76,12 @@ function renderStats() {
   const totalSave = DEALS.reduce((sum, d) => sum + saving(d), 0);
   const newLows = DEALS.filter((d) => d.verdict === "new-low").length;
   const stores = storesOf(DEALS).length;
+  const avgPct = Math.round(DEALS.reduce((sum, d) => sum + discountPct(d), 0) / DEALS.length);
   document.getElementById("stats").innerHTML =
     "<div><dt>Deals checked</dt><dd>" + DEALS.length + "</dd></div>" +
     "<div><dt>Stores</dt><dd>" + stores + "</dd></div>" +
     "<div><dt>New lows</dt><dd>" + newLows + "</dd></div>" +
+    "<div><dt>Avg discount</dt><dd>" + avgPct + "%</dd></div>" +
     "<div><dt>Combined savings</dt><dd>" + money(totalSave) + "</dd></div>";
 }
 
